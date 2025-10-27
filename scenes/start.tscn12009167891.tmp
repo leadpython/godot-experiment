@@ -1,0 +1,52 @@
+[gd_scene load_steps=7 format=3 uid="uid://c1f1jny3mfu3y"]
+
+[ext_resource type="PackedScene" uid="uid://lxb7wcsegcaj" path="res://scenes/player.tscn" id="1_jaeev"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ewcy1"]
+sky_top_color = Color(0.3993197, 0.6923022, 0.89718795, 1)
+sky_horizon_color = Color(1.4240453, 1.4816988, 1.5156205, 1)
+ground_bottom_color = Color(0.76807106, 0.70570266, 0.63650334, 1)
+ground_horizon_color = Color(1.4240453, 1.4816988, 1.5156205, 1)
+
+[sub_resource type="Sky" id="Sky_jaeev"]
+sky_material = SubResource("ProceduralSkyMaterial_ewcy1")
+
+[sub_resource type="Environment" id="Environment_u80x2"]
+background_mode = 2
+sky = SubResource("Sky_jaeev")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u80x2"]
+albedo_color = Color(4.933402e-07, 0.3597867, 0.22565275, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jaeev"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_u80x2")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Ground" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00137496, -0.5168352, -0.0029964447)
+use_collision = true
+size = Vector3(100, 1, 100)
+material = SubResource("StandardMaterial3D_u80x2")
+
+[node name="Player" parent="." instance=ExtResource("1_jaeev")]
+
+[node name="Platform" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2986264, 0.99994206, 0)
+size = Vector3(1, 2, 1)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Platform"]
+collision_layer = 9
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13593388, 0)
+shape = SubResource("BoxShape3D_jaeev")

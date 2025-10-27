@@ -1,0 +1,81 @@
+[gd_scene load_steps=5 format=3 uid="uid://c8j604s353akx"]
+
+[ext_resource type="PackedScene" uid="uid://1jq5nsgbr3h2" path="res://meshes/office_worker/office_worker.glb" id="1_evp04"]
+[ext_resource type="Script" uid="uid://b2yewd8vhi2k7" path="res://scripts/office_worker_mob.gd" id="1_j1sun"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rawa8"]
+radius = 0.34179688
+height = 1.7421875
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_l85f2"]
+radius = 0.3359375
+height = 1.7246094
+
+[node name="OfficeWorkerMob" type="CharacterBody3D"]
+script = ExtResource("1_j1sun")
+
+[node name="office_worker" parent="." instance=ExtResource("1_evp04")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0, 0)
+
+[node name="Skeleton3D" parent="office_worker/Armature" index="0"]
+bones/0/position = Vector3(-3.561649, -2.0973918, -85.896736)
+bones/0/rotation = Quaternion(-0.607618, -0.324759, 0.2840138, 0.6668345)
+bones/1/position = Vector3(1.1920929e-07, 10.788015, -0.65955013)
+bones/1/rotation = Quaternion(0.018194307, 0.0015324941, 0.02523042, 0.99951494)
+bones/2/rotation = Quaternion(0.09957174, 0.002855797, 0.028262697, 0.99462485)
+bones/3/rotation = Quaternion(0.099500686, 0.0038752493, 0.028389068, 0.9946249)
+bones/4/position = Vector3(1.4305115e-06, 16.212234, 2.2231213e-06)
+bones/4/rotation = Quaternion(0.011501361, 0.051795896, 0.0070011127, 0.9985669)
+bones/5/rotation = Quaternion(-0.015212487, 0.29040715, -0.2068487, 0.93415517)
+bones/7/position = Vector3(7.2634273, 14.285339, -0.12432839)
+bones/7/rotation = Quaternion(-0.5493291, -0.4313944, 0.60802466, -0.3774154)
+bones/8/position = Vector3(-4.068557e-06, 15.089061, -1.6938176e-05)
+bones/8/rotation = Quaternion(0.328473, -0.29844356, 0.08826528, 0.89176583)
+bones/9/position = Vector3(4.8731254e-06, 20.332563, 4.3785876e-06)
+bones/9/rotation = Quaternion(0.08368577, 0.029818866, 0.6318145, 0.7700118)
+bones/10/position = Vector3(9.319461e-06, 27.707233, 1.26529285e-05)
+bones/10/rotation = Quaternion(0.1597293, -0.026592981, 0.16380575, 0.97311205)
+bones/11/position = Vector3(-1.57369e-05, 5.659477, 7.0841147e-06)
+bones/11/rotation = Quaternion(0.733591, 0.0012516847, -0.23685701, 0.63697845)
+bones/12/position = Vector3(-4.0531127e-06, 5.479863, -4.589556e-06)
+bones/12/rotation = Quaternion(0.7067283, 0.045745343, -0.23088428, 0.6671844)
+bones/13/position = Vector3(1.3134468, 3.0405588, 0.3730947)
+bones/13/rotation = Quaternion(0.38908124, 0.0054136887, -0.12245014, 0.91301286)
+bones/14/position = Vector3(-0.8614487, 4.631839, 0.18699831)
+bones/15/rotation = Quaternion(0.5333672, -0.4613293, 0.5419506, 0.45714802)
+bones/16/position = Vector3(2.5229972e-06, 15.089047, -1.4290426e-06)
+bones/16/rotation = Quaternion(0.40950018, 0.058659494, -0.30770275, 0.8568475)
+bones/17/position = Vector3(-3.918851e-06, 20.327873, 1.205257e-05)
+bones/17/rotation = Quaternion(0.111945495, -0.03618008, -0.76057625, 0.63850063)
+bones/18/position = Vector3(6.028805e-06, 27.725225, 7.103162e-06)
+bones/18/rotation = Quaternion(0.023061214, 0.01730095, -0.20599954, 0.9781273)
+bones/19/position = Vector3(1.2761729e-05, 11.145828, 5.9616323e-06)
+bones/19/rotation = Quaternion(0.7488651, 0.056701414, 0.28752562, 0.5944031)
+bones/20/position = Vector3(1.2040137e-05, 1.8481455, -1.5497035e-06)
+bones/20/rotation = Quaternion(0.71412516, -0.12578905, 0.23528567, 0.64718086)
+bones/21/position = Vector3(0.18072248, 3.2051387, 0.33710805)
+bones/21/rotation = Quaternion(0.3917953, 0.08843891, 0.1228187, 0.9075189)
+bones/22/position = Vector3(0.63023067, 2.5112855, 0.21123797)
+bones/23/rotation = Quaternion(0.17155497, 0.3767728, 0.84936893, -0.32738912)
+bones/24/rotation = Quaternion(-0.4067264, 0.09125054, -0.0049083224, 0.90896803)
+bones/25/rotation = Quaternion(0.56710565, 0.0008985548, -0.22008653, 0.79369533)
+bones/26/position = Vector3(-1.0655293e-06, 18.156918, 2.9190278e-06)
+bones/26/rotation = Quaternion(0.25370142, -0.0021686277, 0.00056871923, 0.96728)
+bones/28/rotation = Quaternion(-0.14804353, 0.2647235, 0.92750746, 0.21848252)
+bones/29/rotation = Quaternion(-0.4168335, -0.100332215, -0.04419158, 0.90234715)
+bones/30/rotation = Quaternion(0.61531013, 0.17179523, 0.20873114, 0.74048036)
+bones/31/rotation = Quaternion(0.24782561, 0.0031410211, -0.0008035363, 0.96879923)
+
+[node name="body_hitbox" type="Area3D" parent="."]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="body_hitbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9035876, 0)
+shape = SubResource("CapsuleShape3D_rawa8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.89479876, 0)
+shape = SubResource("CapsuleShape3D_l85f2")
+
+[editable path="office_worker"]

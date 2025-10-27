@@ -1,0 +1,179 @@
+[gd_scene load_steps=18 format=3 uid="uid://lxb7wcsegcaj"]
+
+[ext_resource type="Script" uid="uid://mc66uyawttjf" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://cv0wx5atijf4d" path="res://scripts/camera_rig.gd" id="2_qhqgy"]
+[ext_resource type="PackedScene" uid="uid://dhfj0feuc07fo" path="res://meshes/champ/champ.glb" id="3_qhqgy"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ewcy1"]
+radius = 0.8769531
+height = 1.7539063
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qhqgy"]
+radius = 10.839007
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qhqgy"]
+animation = &"fighting_idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dqkch"]
+animation = &"jab"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_qhqgy"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qlg0r"]
+animation = &"left_hook"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_dqkch"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tuyoq"]
+animation = &"power_cross"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_qlg0r"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fjrip"]
+animation = &"run"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_smehm"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ur7pv"]
+animation = &"straight"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_tuyoq"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_y4r1p"]
+graph_offset = Vector2(-1073.1442, -99.82215)
+nodes/output/position = Vector2(40, 0)
+nodes/idle/node = SubResource("AnimationNodeAnimation_qhqgy")
+nodes/idle/position = Vector2(-940, -40)
+nodes/jab/node = SubResource("AnimationNodeAnimation_dqkch")
+nodes/jab/position = Vector2(-760, 220)
+nodes/left_hook/node = SubResource("AnimationNodeAnimation_qlg0r")
+nodes/left_hook/position = Vector2(-620, 220)
+nodes/power_cross/node = SubResource("AnimationNodeAnimation_tuyoq")
+nodes/power_cross/position = Vector2(-480, 220)
+nodes/straight/node = SubResource("AnimationNodeAnimation_ur7pv")
+nodes/straight/position = Vector2(-320, 220)
+nodes/run_blend/node = SubResource("AnimationNodeBlend2_smehm")
+nodes/run_blend/position = Vector2(-760, -40)
+nodes/run/node = SubResource("AnimationNodeAnimation_fjrip")
+nodes/run/position = Vector2(-920, 160)
+nodes/jab_blend/node = SubResource("AnimationNodeBlend2_qhqgy")
+nodes/jab_blend/position = Vector2(-620, -40)
+nodes/left_hook_blend/node = SubResource("AnimationNodeBlend2_dqkch")
+nodes/left_hook_blend/position = Vector2(-480, -40)
+nodes/power_cross_blend/node = SubResource("AnimationNodeBlend2_qlg0r")
+nodes/power_cross_blend/position = Vector2(-320, -40)
+nodes/straight_blend/node = SubResource("AnimationNodeBlend2_tuyoq")
+nodes/straight_blend/position = Vector2(-140, -40)
+node_connections = [&"output", 0, &"straight_blend", &"run_blend", 0, &"idle", &"run_blend", 1, &"run", &"jab_blend", 0, &"run_blend", &"jab_blend", 1, &"jab", &"left_hook_blend", 0, &"jab_blend", &"left_hook_blend", 1, &"left_hook", &"power_cross_blend", 0, &"left_hook_blend", &"power_cross_blend", 1, &"power_cross", &"straight_blend", 0, &"power_cross_blend", &"straight_blend", 1, &"straight"]
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_3vyb7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8666601, 0)
+shape = SubResource("CapsuleShape3D_ewcy1")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9781476, 0.2079117, 0, -0.2079117, 0.9781476, 0, 1.7201571, 0)
+spring_length = 2.0
+script = ExtResource("2_qhqgy")
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D"]
+transform = Transform3D(1, 0, 0, 0, 0.9781475, 0.20791166, 0, -0.20791166, 0.9781475, 0, 2.9111514, 3.992806)
+fov = 68.91178
+
+[node name="champ" parent="." instance=ExtResource("3_qhqgy")]
+transform = Transform3D(-0.01, 0, -8.7422775e-10, 0, 0.01, 0, 8.7422775e-10, 0, -0.01, 0, 1.0472407, 0)
+
+[node name="Armature" parent="champ" index="0"]
+transform = Transform3D(1, 0, 7.1054274e-15, 0, 1, 0, -7.1054274e-15, 0, 1, 0, -104.33758, 0)
+
+[node name="Skeleton3D" parent="champ/Armature" index="0"]
+bones/0/position = Vector3(-0.21014887, 92.517136, 3.7086897)
+bones/0/rotation = Quaternion(-0.04355141, -0.39266264, 0.01910686, 0.9184521)
+bones/1/rotation = Quaternion(-0.008001946, 0.06479587, -0.0058575138, 0.9978493)
+bones/2/rotation = Quaternion(0.019019928, 0.0100451065, -0.00612801, 0.9997499)
+bones/3/position = Vector3(5.9604645e-07, 13.611972, -2.6822187e-07)
+bones/3/rotation = Quaternion(0.019153954, 0.009947971, -0.0059552346, 0.9997493)
+bones/4/position = Vector3(-1.1920929e-07, 15.313455, -3.9720053e-06)
+bones/4/rotation = Quaternion(0.094270565, 0.11099816, 0.04957134, 0.9880968)
+bones/5/position = Vector3(1.3783574e-06, 2.5300748, 0.42634606)
+bones/5/rotation = Quaternion(0.07015264, 0.17695132, -0.021798704, 0.9814742)
+bones/7/rotation = Quaternion(-0.5453358, -0.43969083, 0.60830754, -0.37315255)
+bones/8/position = Vector3(4.085618e-07, 14.083919, -1.5422784e-06)
+bones/8/rotation = Quaternion(0.36711374, -0.41577268, 0.112496234, 0.82444245)
+bones/9/position = Vector3(-3.9197544e-06, 21.954456, 3.8246903e-06)
+bones/9/rotation = Quaternion(0.122032255, 0.040288292, 0.82987887, 0.54294205)
+bones/10/position = Vector3(-1.9046724e-06, 25.201422, -1.2001877e-05)
+bones/10/rotation = Quaternion(0.26795384, 0.023216248, 0.0461596, 0.96204525)
+bones/11/position = Vector3(-5.513965e-07, 12.131199, 2.19089e-06)
+bones/11/rotation = Quaternion(0.48099467, -0.014994682, -0.13444774, 0.8662235)
+bones/12/position = Vector3(5.0067874e-06, 3.283386, 1.6182667e-05)
+bones/12/rotation = Quaternion(0.6632441, 0.04353669, -0.20356157, 0.7188703)
+bones/13/position = Vector3(-0.25222903, 3.1594007, -0.14599678)
+bones/13/rotation = Quaternion(0.41277575, 0.008546971, -0.122354314, 0.90253675)
+bones/14/position = Vector3(-0.13380998, 1.0233382, -0.37984815)
+bones/15/rotation = Quaternion(0.6007927, -0.4208905, 0.47090364, 0.49005014)
+bones/16/position = Vector3(-2.1039295e-07, 14.083908, 2.3735752e-06)
+bones/16/rotation = Quaternion(0.53075486, 0.13465655, -0.3344981, 0.76699275)
+bones/17/position = Vector3(-7.2293333e-06, 21.952202, -3.213486e-06)
+bones/17/rotation = Quaternion(0.12108156, -0.040235993, -0.8261881, 0.5487565)
+bones/18/position = Vector3(9.0331105e-06, 25.190462, -5.5167084e-07)
+bones/18/rotation = Quaternion(0.212333, 0.07475233, -0.14493406, 0.9634941)
+bones/19/position = Vector3(1.2193052e-06, 11.966365, 2.0911962e-06)
+bones/19/rotation = Quaternion(0.45419934, 0.021387948, 0.1322301, 0.8807728)
+bones/20/position = Vector3(-2.026559e-06, 3.4698539, -2.5331155e-07)
+bones/20/rotation = Quaternion(0.6590659, -0.11633608, 0.18794458, 0.7188706)
+bones/21/position = Vector3(0.60933185, 3.4055839, -0.02858707)
+bones/21/rotation = Quaternion(0.40656176, 0.09036068, 0.10940904, 0.9025365)
+bones/22/position = Vector3(-0.16001296, 0.795212, -0.062157445)
+bones/23/rotation = Quaternion(0.078607425, 0.25822687, 0.945586, -0.18167813)
+bones/24/rotation = Quaternion(-0.5163718, 0.06370412, 0.031177385, 0.8534225)
+bones/25/rotation = Quaternion(0.65387213, -0.072108835, -0.08905475, 0.74787754)
+bones/26/position = Vector3(-2.845023e-06, 20.261435, 2.0454072e-06)
+bones/26/rotation = Quaternion(0.3069652, -0.1504752, 0.04589313, 0.93862855)
+bones/28/rotation = Quaternion(-0.115452364, 0.1878198, 0.9341977, 0.28048027)
+bones/29/position = Vector3(-1.2570605e-06, 48.408787, 4.1891894e-06)
+bones/29/rotation = Quaternion(-0.51133657, 0.051715422, -0.10941933, 0.850816)
+bones/30/position = Vector3(4.3966834e-06, 45.580227, 9.820092e-07)
+bones/30/rotation = Quaternion(0.6280264, 0.20114133, 0.12441997, 0.7413803)
+bones/31/rotation = Quaternion(0.301677, 0.14520898, -0.046518963, 0.9411384)
+
+[node name="left_hand" type="BoneAttachment3D" parent="champ/Armature/Skeleton3D" index="1"]
+transform = Transform3D(0.022518773, -0.7366317, -0.6759196, -0.31693754, 0.63595814, -0.7036393, 0.9481791, 0.23006934, -0.21914497, 16.09677, 143.6239, 34.42829)
+bone_name = "mixamorig_LeftHand"
+bone_idx = 10
+
+[node name="FistHitbox" type="Area3D" parent="champ/Armature/Skeleton3D/left_hand"]
+transform = Transform3D(1, 0, 7.1054274e-15, 0, 1, 0, -7.1054274e-15, 0, 1, 0, 0, 0)
+collision_layer = 4
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="champ/Armature/Skeleton3D/left_hand/FistHitbox"]
+transform = Transform3D(1, 7.450581e-09, 7.450581e-09, 2.2351742e-08, 1, -1.816079e-08, 0, 3.8649887e-08, 0.9999999, -0.87545395, 11.059059, -1.8614254)
+shape = SubResource("SphereShape3D_qhqgy")
+
+[node name="right_hand" type="BoneAttachment3D" parent="champ/Armature/Skeleton3D" index="2"]
+transform = Transform3D(-0.07424703, 0.6420741, 0.7630388, 0.35685143, 0.7315909, -0.5808885, -0.93120587, 0.22916196, -0.28344396, -17.798122, 142.11754, 14.827012)
+bone_name = "mixamorig_RightHand"
+bone_idx = 18
+
+[node name="FistHitbox" type="Area3D" parent="champ/Armature/Skeleton3D/right_hand"]
+transform = Transform3D(1, 0, 7.1054274e-15, 0, 1, 0, -7.1054274e-15, 0, 1, 0, 0, 0)
+collision_layer = 4
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="champ/Armature/Skeleton3D/right_hand/FistHitbox"]
+transform = Transform3D(1.0000001, 0, 0, -1.4901161e-08, 1, 8.940697e-08, 2.9802322e-08, -5.9604645e-08, 0.9999999, -1.1122818, 17.920914, 0.70135117)
+shape = SubResource("SphereShape3D_qhqgy")
+
+[node name="AnimationTree" type="AnimationTree" parent="champ"]
+tree_root = SubResource("AnimationNodeBlendTree_y4r1p")
+anim_player = NodePath("../AnimationPlayer")
+parameters/run_blend/blend_amount = 0.0
+parameters/jab_blend/blend_amount = 0.0
+parameters/left_hook_blend/blend_amount = 0.0
+parameters/power_cross_blend/blend_amount = 0.0
+parameters/straight_blend/blend_amount = 0.0
+
+[editable path="champ"]
